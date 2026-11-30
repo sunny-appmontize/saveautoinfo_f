@@ -8,7 +8,7 @@ Serve locally with `python3 -m http.server 8080` and open `http://localhost:8080
 
 ## Meta measurement
 
-- Pixel `2214758409422215` is enabled in the inline `window.AUTOQUOTE_CONFIG` block and sends one PageView automatically on each HTTP(S) page load of `/getoffer/`, `/privacy-policy.html` and `/terms.html`. The root homepage has no scripts.
+- Auto Pixel `1171404592097896` is enabled in the inline `window.AUTOQUOTE_CONFIG` block and sends one PageView automatically on each HTTP(S) page load of `/getoffer/`, `/buynow/`, `/privacy-policy.html` and `/terms.html`. The root homepage has no scripts.
 - All scripts are inlined directly in the HTML (no separate `.js` files) so updates are not held back by cached scripts. When changing the config or tracking code, update it in all three pages.
 - There is no consent popup, preference panel, or consent-grant event. The Meta Pixel sends PageView only; YES/NO clicks send no `Lead` event. A duplicate click is blocked. Automatic event configuration is disabled.
 - Global Privacy Control, Do Not Track, ad blockers, and network restrictions can prevent loading. URL parameters do not affect loading, so any ClickFlare or ad parameters (`lptoken`, `cep`, `cpid`, `ad_name`, etc.) work. Never put personal information in URLs.
@@ -50,14 +50,14 @@ A second, self-contained landing page (inline CSS and JS, shared `assets/` and p
 
 To change them, edit only two marked spots in `quote/index.html`:
 
-1. **CTA URL** (currently `https://trk.viewapproval.com/cf/click/1`): set `ctaUrl` in the `QUOTE_PAGE_CONFIG` block (section 1). While it is empty, CTAs do nothing and no Lead is sent (a console warning is logged).
+1. **CTA URL** (currently `https://trk.viewapproval.com/cf/click/1`): set `ctaUrl` in the `QUOTE_PAGE_CONFIG` block (section 1). While it is empty, CTAs do nothing (a console warning is logged).
 2. **Tracking tag** (currently the same trk.viewapproval.com ClickFlare tag as `/getoffer/`): paste the full `<script>…</script>` in section 3, between `TRACKING TAG` and `/TRACKING TAG`. Keep it after the page logic so the CTA hrefs are set before the tag rewrites them. Paste from a code block so the backticks survive.
 
-Meta behavior: PageView on load, and one `Lead` per CTA click with duplicates blocked. Both are skipped under GPC/DNT. It uses the same Pixel ID by default (`metaPixelId` in the config).
+Meta behavior: auto Pixel `1171404592097896`, PageView on load only (no `Lead` on CTA click); duplicate clicks are blocked. It is skipped under GPC/DNT. It uses the same Pixel ID as `/getoffer/` (`metaPixelId` in the config).
 
 ## `/getyours/` advertorial page
 
-A layout and copy clone of the supplied gutter-replacement advertorial reference (same CSS, fonts, structure and text), at `/getyours/`. The banner title, headline, button and right-hand image all link to `ctaUrl` (`https://trk.viewapproval.com/cf/click/1`), followed by the trk.viewapproval.com ClickFlare tag. Meta: PageView on load, one Lead per CTA click (Pixel `2214758409422215`).
+A layout and copy clone of the supplied gutter-replacement advertorial reference (same CSS, fonts, structure and text), at `/getyours/`. The banner title, headline, button and right-hand image all link to `ctaUrl` (`https://trk.viewapproval.com/cf/click/1`), followed by the trk.viewapproval.com ClickFlare tag. Meta: gutter Pixel `1859793008488308`, PageView on load only (no Lead on CTA click).
 
 The roof photo and the "as seen in" news-logo image are hotlinked from the reference's image host (convertri.imgix.net) and can change or vanish; replace them with your own copies for production. The Google reviews strip is HTML so the numbers can be edited: update `data-rating` and `data-review-count` in `getyours/index.html` with your real figures (it ships with the reference's 4.9 / 1,152). Privacy/Terms link to this site's real policy pages. Note the gutter topic differs from this site's auto-insurance Privacy/Terms pages.
 

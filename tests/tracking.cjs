@@ -50,7 +50,7 @@ const server = http.createServer((req,res)=>{
         assert.equal(clicks,0,'Must use vendor setter, not direct navigation');
         assert.equal(await page.evaluate(()=>typeof window.fbq),'function');
         const events=await page.evaluate(()=>fbq.queue.filter(e=>e[0]==='trackSingle').map(e=>Array.from(e)));
-        assert.deepEqual(events,[['trackSingle','2214758409422215','PageView']],'getoffer: PageView only, no Lead');
+        assert.deepEqual(events,[['trackSingle','1171404592097896','PageView']],'getoffer: PageView only, no Lead');
         await page.evaluate(()=>{window.testClickflareHandled=null;document.querySelector('[data-lead-choice]').click();});
         assert.equal(await page.evaluate(()=>window.testClickflareHandled),null,'Duplicate click blocked');
         await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow')));
@@ -72,7 +72,7 @@ const server = http.createServer((req,res)=>{
       if(expected){
         await p.waitForFunction(()=>!!window.fbq);
         const events=await p.evaluate(()=>fbq.queue.filter(e=>e[0]==='trackSingle').map(e=>Array.from(e)));
-        assert.deepEqual(events,[['trackSingle','2214758409422215','PageView']]);
+        assert.deepEqual(events,[['trackSingle','1171404592097896','PageView']]);
       }else assert.equal(meta,0);
       assert.equal(await p.locator('#privacy-banner,[data-privacy-settings]').count(),0);
       await c.close();
@@ -103,7 +103,7 @@ const server = http.createServer((req,res)=>{
       const qp=await q.newPage();
       await qp.goto(base+'/quote/?cftmid=test-container&cpid=test-campaign');
       assert.equal(await qp.evaluate(()=>window.QUOTE_PAGE_CONFIG.ctaUrl),quoteTarget);
-      assert.equal(await qp.evaluate(()=>window.QUOTE_PAGE_CONFIG.metaPixelId),'2214758409422215');
+      assert.equal(await qp.evaluate(()=>window.QUOTE_PAGE_CONFIG.metaPixelId),'1171404592097896');
       await qReady;
       assert.equal(qTag.pathname,'/cf/tags/test-container');
       assert.equal(qTag.searchParams.get('cpid'),'test-campaign');
@@ -119,17 +119,17 @@ const server = http.createServer((req,res)=>{
         await qp.waitForFunction(u=>window.testClickflareHandled===u,quoteTarget);
         assert.equal(qClicks,0,'Must use vendor setter, not direct navigation');
         const qev=await qp.evaluate(()=>fbq.queue.filter(e=>e[0]==='trackSingle').map(e=>Array.from(e)));
-        assert.deepEqual(qev,[['trackSingle','2214758409422215','PageView'],['trackSingle','2214758409422215','Lead']]);
+        assert.deepEqual(qev,[['trackSingle','1171404592097896','PageView']],'quote: PageView only');
         await qp.evaluate(()=>{window.testClickflareHandled=null;document.querySelector('.band .cta-main').click();});
         assert.equal(await qp.evaluate(()=>window.testClickflareHandled),null,'Duplicate click blocked');
-        assert.equal(await qp.evaluate(()=>fbq.queue.filter(e=>e[2]==='Lead').length),1,'One Lead only');
+        assert.equal(await qp.evaluate(()=>fbq.queue.filter(e=>e[2]==='Lead').length),0,'No Lead');
         await qp.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow')));
         assert.equal(await cta.getAttribute('aria-disabled'),null);
       }
       assert.equal(qMeta,1);
       await q.close();
     }
-    // /getyours/: ClickFlare CTAs (button, banner, headline) with PageView + one Lead.
+    // /getyours/: ClickFlare CTAs (button, banner, headline) with PageView only (no Lead).
     for(const failTag of [false,true]) for(const sel of ['.cta-btn','.header-banner h1','.hero-headline']){
       const g=await browser.newContext();let gMeta=0,gClicks=0,gTag,gSeen;const gReady=new Promise(r=>{gSeen=r;});
       const gUrl='https://trk.viewapproval.com/cf/click/1';
@@ -152,7 +152,7 @@ const server = http.createServer((req,res)=>{
         assert(hrefs.length===5&&hrefs.every(h=>h.startsWith('javascript:window.clickflare.l=')),'all getyours CTAs rewritten');
         await el.click();await gp.waitForFunction(u=>window.testClickflareHandled===u,gUrl);assert.equal(gClicks,0);
         const gev=await gp.evaluate(()=>fbq.queue.filter(e=>e[0]==='trackSingle').map(e=>Array.from(e)));
-        assert.deepEqual(gev,[['trackSingle','2214758409422215','PageView'],['trackSingle','2214758409422215','Lead']]);
+        assert.deepEqual(gev,[['trackSingle','1859793008488308','PageView']],'getyours: PageView only');
         await gp.evaluate(()=>{window.testClickflareHandled=null;document.querySelector('.cta-btn').click();});
         assert.equal(await gp.evaluate(()=>window.testClickflareHandled),null,'Duplicate click blocked');
       }
@@ -211,6 +211,6 @@ const server = http.createServer((req,res)=>{
     }
     await page.goto(base+'/');assert.equal((await page.locator('body').innerText()).trim(),'Happy World!');assert.equal(await page.locator('script').count(),0);
     await context.close();
-    console.log('PASS: both ClickFlare-managed CTAs, tag failure fallback, campaign parameters, duplicate guard, back navigation reset, /getoffer/ PageView only (no Lead) without popup, responsive layouts, /quote/ ClickFlare CTAs (all types, fallback, Lead, duplicate guard), /getyours/ ClickFlare CTAs with Lead, /test/ ClickFlare-only CTA, policy return links, and root page.');
+    console.log('PASS: both ClickFlare-managed CTAs, tag failure fallback, campaign parameters, duplicate guard, back navigation reset, /getoffer/ PageView only (no Lead) without popup, responsive layouts, /quote/ ClickFlare CTAs (all types, fallback, PageView only, duplicate guard), /getyours/ ClickFlare CTAs with gutter Pixel PageView only, /test/ ClickFlare-only CTA, policy return links, and root page.');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

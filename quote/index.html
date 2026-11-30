@@ -1035,7 +1035,7 @@
     window.QUOTE_PAGE_CONFIG = {
       // Master switch: false disables all Meta loading and events.
       metaTrackingEnabled: true,
-      metaPixelId: "2214758409422215",
+      metaPixelId: "1171404592097896",
 
       // ClickFlare CTA: every [data-cta] link on the page uses this URL.
       // If emptied, buttons do nothing and no Lead event is sent.
@@ -1111,10 +1111,7 @@
           navigating = true;
           ctas.forEach(function (item) { item.setAttribute("aria-disabled", "true"); });
           el.classList.add("is-selected");
-          // One Meta Lead per CTA click (no answer or personal data is sent).
-          if (started && typeof window.fbq === "function") {
-            window.fbq("trackSingle", pixelId, "Lead");
-          }
+          // Meta Pixel sends PageView only; no Lead on CTA click.
           // Leave the default link action intact so the tracking tag's handler runs.
         });
       });
