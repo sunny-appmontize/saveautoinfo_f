@@ -50,7 +50,7 @@ const server = http.createServer((req,res)=>{
         assert.equal(clicks,0,'Must use vendor setter, not direct navigation');
         assert.equal(await page.evaluate(()=>typeof window.fbq),'function');
         const events=await page.evaluate(()=>fbq.queue.filter(e=>e[0]==='trackSingle').map(e=>Array.from(e)));
-        assert.deepEqual(events,[['trackSingle','2214758409422215','PageView']],'getoffer: PageView only, no Lead');
+        assert.deepEqual(events,[['trackSingle','1811129596764541','PageView']],'getoffer: PageView only, no Lead');
         await page.evaluate(()=>{window.testClickflareHandled=null;document.querySelector('[data-lead-choice]').click();});
         assert.equal(await page.evaluate(()=>window.testClickflareHandled),null,'Duplicate click blocked');
         await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow')));
@@ -72,7 +72,7 @@ const server = http.createServer((req,res)=>{
       if(expected){
         await p.waitForFunction(()=>!!window.fbq);
         const events=await p.evaluate(()=>fbq.queue.filter(e=>e[0]==='trackSingle').map(e=>Array.from(e)));
-        assert.deepEqual(events,[['trackSingle','2214758409422215','PageView']]);
+        assert.deepEqual(events,[['trackSingle','1811129596764541','PageView']]);
       }else assert.equal(meta,0);
       assert.equal(await p.locator('#privacy-banner,[data-privacy-settings]').count(),0);
       await c.close();
@@ -103,7 +103,7 @@ const server = http.createServer((req,res)=>{
       const qp=await q.newPage();
       await qp.goto(base+'/quote/?cftmid=test-container&cpid=test-campaign');
       assert.equal(await qp.evaluate(()=>window.QUOTE_PAGE_CONFIG.ctaUrl),quoteTarget);
-      assert.equal(await qp.evaluate(()=>window.QUOTE_PAGE_CONFIG.metaPixelId),'2214758409422215');
+      assert.equal(await qp.evaluate(()=>window.QUOTE_PAGE_CONFIG.metaPixelId),'1811129596764541');
       await qReady;
       assert.equal(qTag.pathname,'/cf/tags/test-container');
       assert.equal(qTag.searchParams.get('cpid'),'test-campaign');
@@ -119,7 +119,7 @@ const server = http.createServer((req,res)=>{
         await qp.waitForFunction(u=>window.testClickflareHandled===u,quoteTarget);
         assert.equal(qClicks,0,'Must use vendor setter, not direct navigation');
         const qev=await qp.evaluate(()=>fbq.queue.filter(e=>e[0]==='trackSingle').map(e=>Array.from(e)));
-        assert.deepEqual(qev,[['trackSingle','2214758409422215','PageView'],['trackSingle','2214758409422215','Lead']]);
+        assert.deepEqual(qev,[['trackSingle','1811129596764541','PageView'],['trackSingle','1811129596764541','Lead']]);
         await qp.evaluate(()=>{window.testClickflareHandled=null;document.querySelector('.band .cta-main').click();});
         assert.equal(await qp.evaluate(()=>window.testClickflareHandled),null,'Duplicate click blocked');
         assert.equal(await qp.evaluate(()=>fbq.queue.filter(e=>e[2]==='Lead').length),1,'One Lead only');
