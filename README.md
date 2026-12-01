@@ -8,7 +8,7 @@ Serve locally with `python3 -m http.server 8080` and open `http://localhost:8080
 
 ## Meta measurement
 
-- Pixel `1811129596764541` is enabled in the inline `window.AUTOQUOTE_CONFIG` block and sends one PageView automatically on each HTTP(S) page load of `/getoffer/`, `/privacy-policy.html` and `/terms.html`. The root homepage has no scripts.
+- Pixel `1811129596764541` is enabled in the inline `window.AUTOQUOTE_CONFIG` block and sends one PageView automatically on each HTTP(S) page load of `/getoffer/`. `/privacy-policy.html`, `/terms.html` and the root homepage have no Meta Pixel.
 - All scripts are inlined directly in the HTML (no separate `.js` files) so updates are not held back by cached scripts. When changing the config or tracking code, update it in all three pages.
 - There is no consent popup, preference panel, or consent-grant event. The Meta Pixel sends PageView only; YES/NO clicks send no `Lead` event. A duplicate click is blocked. Automatic event configuration is disabled.
 - Global Privacy Control, Do Not Track, ad blockers, and network restrictions can prevent loading. URL parameters do not affect loading, so any ClickFlare or ad parameters (`lptoken`, `cep`, `cpid`, `ad_name`, etc.) work. Never put personal information in URLs.
