@@ -506,13 +506,13 @@
       metaPixelId: "1088326794223081",
 
       // ClickFlare CTA: every [data-cta] link on the page uses this URL.
-      // If emptied, links do nothing and no Lead event is sent.
+      // If emptied, links do nothing.
       ctaUrl: "https://trk.viewapproval.com/cf/click/1"
     };
     </script>
 
     <!-- =========================================================
-         2) PAGE LOGIC: Meta PageView on load, one Lead per CTA click.
+         2) PAGE LOGIC: Meta PageView on load only; no Lead on CTA click.
             Do not edit unless changing behavior.
          ========================================================= -->
     <script>
@@ -579,10 +579,7 @@
           navigating = true;
           ctas.forEach(function (item) { item.setAttribute("aria-disabled", "true"); });
           el.classList.add("is-selected");
-          // One Meta Lead per CTA click (no personal data is sent).
-          if (started && typeof window.fbq === "function") {
-            window.fbq("trackSingle", pixelId, "Lead");
-          }
+          // Meta Pixel sends PageView only; no Lead on CTA click.
           // Leave the default link action intact so the tracking tag's handler runs.
         });
       });

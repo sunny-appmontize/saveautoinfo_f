@@ -50,14 +50,14 @@ A second, self-contained landing page (inline CSS and JS, shared `assets/` and p
 
 To change them, edit only two marked spots in `quote/index.html`:
 
-1. **CTA URL** (currently `https://trk.viewapproval.com/cf/click/1`): set `ctaUrl` in the `QUOTE_PAGE_CONFIG` block (section 1). While it is empty, CTAs do nothing and no Lead is sent (a console warning is logged).
+1. **CTA URL** (currently `https://trk.viewapproval.com/cf/click/1`): set `ctaUrl` in the `QUOTE_PAGE_CONFIG` block (section 1). While it is empty, CTAs do nothing (a console warning is logged).
 2. **Tracking tag** (currently the same trk.viewapproval.com ClickFlare tag as `/getoffer/`): paste the full `<script>…</script>` in section 3, between `TRACKING TAG` and `/TRACKING TAG`. Keep it after the page logic so the CTA hrefs are set before the tag rewrites them. Paste from a code block so the backticks survive.
 
-Meta behavior: PageView on load, and one `Lead` per CTA click with duplicates blocked. Both are skipped under GPC/DNT. It uses the same Pixel ID by default (`metaPixelId` in the config).
+Meta behavior: PageView on load only; CTA clicks send no `Lead`. Duplicate clicks are blocked. PageView is skipped under GPC/DNT. It uses the same Pixel ID by default (`metaPixelId` in the config).
 
 ## `/getyours/` advertorial page
 
-A layout and copy clone of the supplied gutter-replacement advertorial reference (same CSS, fonts, structure and text), at `/getyours/`. The banner title, headline, button and right-hand image all link to `ctaUrl` (`https://trk.viewapproval.com/cf/click/1`), followed by the trk.viewapproval.com ClickFlare tag. Meta: PageView on load, one Lead per CTA click (Pixel `1088326794223081`).
+A layout and copy clone of the supplied gutter-replacement advertorial reference (same CSS, fonts, structure and text), at `/getyours/`. The banner title, headline, button and right-hand image all link to `ctaUrl` (`https://trk.viewapproval.com/cf/click/1`), followed by the trk.viewapproval.com ClickFlare tag. Meta: PageView on load only, no Lead on CTA click (Pixel `1088326794223081`).
 
 The roof photo and the "as seen in" news-logo image are hotlinked from the reference's image host (convertri.imgix.net) and can change or vanish; replace them with your own copies for production. The Google reviews strip is HTML so the numbers can be edited: update `data-rating` and `data-review-count` in `getyours/index.html` with your real figures (it ships with the reference's 4.9 / 1,152). Privacy/Terms link to this site's real policy pages. Note the gutter topic differs from this site's auto-insurance Privacy/Terms pages.
 
