@@ -61,6 +61,12 @@ A layout and copy clone of the supplied gutter-replacement advertorial reference
 
 The roof photo and the "as seen in" news-logo image are hotlinked from the reference's image host (convertri.imgix.net) and can change or vanish; replace them with your own copies for production. The Google reviews strip is HTML so the numbers can be edited: update `data-rating` and `data-review-count` in `getyours/index.html` with your real figures (it ships with the reference's 4.9 / 1,152). Privacy/Terms link to this site's real policy pages. Note the gutter topic differs from this site's auto-insurance Privacy/Terms pages.
 
+## `/gutterslp1/` gutter lander
+
+A clone of the supplied gutter lander reference, with separate mobile and desktop layouts (the before/after photo shows on desktop only, as in the reference). Images are stored in `gutterslp1/images/`. Both buttons use `ctaUrl` in `GUTTERSLP1_PAGE_CONFIG`, followed by the same ClickFlare tag as the other landers. Meta: gutter Pixel `1088326794223081`, PageView only.
+
+Before launch, replace the reference's figures and reviews with your own. They are marked `EDIT` in `gutterslp1/index.html`: the replaced-gutter count, the Trustpilot rating, and the three reviews (names, photos and text).
+
 ## Policy page return links
 
 On `/privacy-policy.html` and `/terms.html`, the return links (`data-return-link`: logo, "← Back to quotes", "Return to insurance options", footer "Home") send visitors back to the landing page they came from on this site, including its URL parameters (`cpid`, `cftmid`, etc.). The origin page is remembered for the browser session, so going Privacy → Terms still returns to the original lander. If the visitor arrived directly or from another site, the links fall back to `/getoffer/`.
