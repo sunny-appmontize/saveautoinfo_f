@@ -67,7 +67,9 @@ A clone of the supplied gutter lander reference, with separate mobile and deskto
 
 Before launch, replace the reference's figures and reviews with your own. They are marked `EDIT` in `gutterslp1/index.html`: the replaced-gutter count, the Trustpilot rating, and the three reviews (names, photos and text).
 
-## `/rates/` quiz lander (AutoKiss)
+## `autokiss_co/rates/` quiz lander (AutoKiss)
+
+Lives in `autokiss_co/rates/` (served as `/autokiss_co/rates/` from this repo; on autokiss.co it is meant to be `/rates/`).
 
 A tap-through quiz for the autokiss.co domain: 4 questions (vehicles, insured, driving record, age range), a short "finding your quote options" screen, then a result card with the **See My Quotes** button. A "Skip to quotes" link in the header goes straight to the offer. Nothing is typed in and no answers are stored or sent; they only appear as chips on the result card.
 
