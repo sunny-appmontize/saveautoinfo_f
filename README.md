@@ -67,14 +67,6 @@ A clone of the supplied gutter lander reference, with separate mobile and deskto
 
 Before launch, replace the reference's figures and reviews with your own. They are marked `EDIT` in `gutterslp1/index.html`: the replaced-gutter count, the Trustpilot rating, and the three reviews (names, photos and text).
 
-## `autokissco/rates/` quiz lander (AutoKiss)
-
-Lives in `autokissco/rates/` (served as `/autokissco/rates/` from this repo; on autokiss.co it is meant to be `/rates/`).
-
-A tap-through quiz for the autokiss.co domain: 4 questions (vehicles, insured, driving record, age range), a short "finding your quote options" screen, then a result card with the **See My Quotes** button. A "Skip to quotes" link in the header goes straight to the offer. Nothing is typed in and no answers are stored or sent; they only appear as chips on the result card.
-
-Both links use `ctaUrl` in `RATES_PAGE_CONFIG` (`https://trk.viewapproval.com/cf/click/1`), followed by the same ClickFlare tag as the other landers. Meta: auto Pixel `1811129596764541`, PageView only. `matchingMs` sets how long the matching screen shows.
-
 ## Policy page return links
 
 On `/privacy-policy.html` and `/terms.html`, the return links (`data-return-link`: logo, "← Back to quotes", "Return to insurance options", footer "Home") send visitors back to the landing page they came from on this site, including its URL parameters (`cpid`, `cftmid`, etc.). The origin page is remembered for the browser session, so going Privacy → Terms still returns to the original lander. If the visitor arrived directly or from another site, the links fall back to `/getoffer/`.
